@@ -1,0 +1,49 @@
+---
+import { inline } from './inline';
+import { APIS_OVERVIEW } from '../../data/apis';
+import '../../styles/apis.css';
+
+const { strengths, strengthsTitle, strengthsNotes } = APIS_OVERVIEW;
+const semesters = ['1º', '2º', '3º', '4º', '5º', '6º'];
+const marks = {
+  yes: { glyph: '✓', label: 'Exercido' },
+  'yes*': { glyph: '✓*', label: 'Exercido, com ressalva' },
+  no: { glyph: '✗', label: 'Ausente' },
+} as const;
+---
+
+<figure class="api-strengths">
+  <figcaption class="api-strengths-title">{strengthsTitle}</figcaption>
+  <div class="api-scroll" role="region" aria-label={strengthsTitle} tabindex="0">
+    <table class="api-table api-table--strengths">
+      <thead>
+        <tr>
+          <th scope="col">Domínio</th>
+          <th scope="col">Tema</th>
+          {semesters.map((s) => <th scope="col" class="api-cell-mark">{s}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          strengths.map((row) => (
+            <tr>
+              <td class="api-cell-domain">{row.domain}</td>
+              <th scope="row">{row.theme}</th>
+              {row.marks.map((m) =>
+                m ? (
+                  <td class={`api-cell-mark api-mark--${m === 'no' ? 'no' : 'yes'}`}>
+                    <span aria-hidden="true">{marks[m].glyph}</span>
+                    <span class="ds-sr-only">{marks[m].label}</span>
+                  </td>
+                ) : (
+                  <td class="api-cell-mark" />
+                ),
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {strengthsNotes.map((note) => <p class="api-note" set:html={inline(note)} />)}
+</figure>

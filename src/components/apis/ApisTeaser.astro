@@ -1,0 +1,16 @@
+---
+import { Button } from '../../design-system/components/Button';
+import { apisHref } from '../../i18n/routes';
+import { APIS_OVERVIEW } from '../../data/apis';
+import '../../styles/apis.css';
+---
+
+<section id="apis" class="api-teaser">
+  <div class="ds-container">
+    <h2 class="ds-section-title" data-reveal="in">{APIS_OVERVIEW.title}</h2>
+    <p class="ds-lead api-teaser-lead">{APIS_OVERVIEW.description}</p>
+    <div class="api-teaser-action">
+      <Button href={apisHref()}>Ver o portfólio</Button>
+    </div>
+  </div>
+</section>

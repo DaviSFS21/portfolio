@@ -1,0 +1,89 @@
+semester: 4
+period: 2/2025
+title: Radarius
+tagline: Monitoramento Inteligente de Tráfego
+summary: >-
+  Monitoramento inteligente de tráfego para a mobilidade urbana, com indicadores por nível de severidade, alertas automáticos, mapa zonal e controle de acesso por perfil.
+partner:
+  name: Prefeitura de São José dos Campos
+  short: Prefeitura de São José dos Campos
+  href: https://www.sjc.sp.gov.br/
+role: Desenvolvedor
+stack: [Spring Boot 3, Oracle Database, Vue.js 3, Docker, Nginx, JWT]
+repository:
+  label: DenariusData/API-4SEM
+  href: https://github.com/DenariusData/API-4SEM
+context:
+  - >-
+    O parceiro foi a [Prefeitura de São José dos Campos](https://www.sjc.sp.gov.br/), por meio da área de mobilidade urbana.
+  - >-
+    A cidade tinha dados de radares, mas não tinha um sistema que os transformasse em decisão. Não havia como definir indicadores com níveis de severidade, disparar alerta quando um limiar fosse ultrapassado nem alocar agentes de mobilidade com base no que estava acontecendo na via.
+  - >-
+    A solução foi o Radarius, com dashboard interativo, mapa zonal, alertas automáticos e controle de acesso por perfil de usuário. Backend em Spring Boot 3 com Oracle Database, frontend em Vue.js 3 com Vite e deploy completo em Docker com Nginx.
+technologies:
+  - name: Spring Boot 3
+    text: >-
+      Base da API REST e do agendamento interno de verificação de indicadores. A versão 3 exigiu adequação de configuração em relação ao que eu conhecia do semestre anterior.
+  - name: Oracle Database com autenticação por Wallet
+    text: >-
+      Requisito do semestre e a primeira vez que subi um banco acessado remotamente por todo o time. O Wallet exigiu tratar credencial como volume no container, não como variável solta.
+  - name: Vue.js 3 com Vite
+    text: >-
+      Frontend do dashboard e do mapa, com build otimizado para servir em produção.
+  - name: Spring Security com JWT
+    text: >-
+      Sustentou o controle de acesso por perfil, que era pré-requisito de praticamente toda tela do sistema: gestor, agente e administrador veem coisas diferentes.
+  - name: Docker, Docker Compose e Nginx
+    text: >-
+      Containerização das três pontas com health checks, rede isolada e proxy reverso do frontend para a API, o que permitiu subir o sistema inteiro em qualquer máquina do time com a mesma configuração.
+  - name: GitHub Actions
+    text: >-
+      Automação da descrição de Pull Requests, para reduzir o custo do code review obrigatório que estabelecemos.
+contributions:
+  - title: Meu papel e a camada de segurança completa.
+    text: >-
+      Voltei à cadeira de desenvolvedor depois de dois semestres como Product Owner. Implementei a autenticação com JWT de ponta a ponta — `JwtIssuer`, `JwtAuthenticationFilter`, `TokenDecoder` e `JwtToPrincipalConverter` — mais a configuração do Spring Security em `WebSecurityConfig`, o `AuthController` com login e o `CustomUserDetailService` para integração com o banco. Também protegi os endpoints garantindo que a lógica por ROLE funcionasse em cada rota. Era o módulo que desbloqueava o trabalho dos outros e por isso foi o primeiro a ser entregue.
+  - title: Ciclo de alerta e monitoramento.
+    text: >-
+      Implementei a lógica de criação do log de alerta e o `LevelScheduler`, que verificava mudança de nível nos indicadores de tráfego e disparava alerta ao ultrapassar o limiar — classe que o time depois substituiu por um scheduler de processamento das leituras de radar. Implementei também o ciclo completo do alerta: criação automática, registro em `AlertLog`, associação com causa raiz e protocolo, filtragem por região do usuário e endpoint de finalização. Criei também o CRUD de protocolos e causas raiz, que é o que permite ao gestor orientar o agente em campo.
+  - title: Banco em nuvem e infraestrutura.
+    text: >-
+      Subi o Oracle Database acessado por todo o time, com configuração de Wallet, migrando o projeto do PostgreSQL. A migração quebrou a estratégia de geração de ID, que passou a `SEQUENCE`, e exigiu renomear entidades (`User` → `Person`, `Zone` → `Region`) e remover relações que só existiam por conveniência do Postgres. Escrevi o `Dockerfile` do backend com Zulu OpenJDK 21, o do frontend com Node 20 e Nginx, e o `docker-compose.yml` com health check em `/actuator/health`, rede bridge isolada, volume para o Wallet e política de restart.
+  - title: Processo de engenharia.
+    text: >-
+      Defini o padrão de Conventional Commits, a estrutura de branches com prazo (domingo às 19h para features e 23h para a main) e o code review obrigatório com responsabilidade compartilhada entre autor e revisor. Foi a experiência de PO dos dois semestres anteriores aplicada a partir de uma cadeira de desenvolvedor.
+hardSkills:
+  - skill: Spring Boot 3
+    level: autonomy
+    evidence: Backend `data.denarius.radarius`
+  - skill: Spring Security e JWT
+    level: autonomy
+    evidence: '`security/` — `JwtIssuer`, `JwtAuthenticationFilter`, `TokenDecoder`, `JwtToPrincipalConverter`, `WebSecurityConfig`'
+  - skill: Oracle Database
+    level: autonomy
+    evidence: '`src/main/resources/application.yaml` com autenticação por Wallet'
+  - skill: Docker / Docker Compose
+    level: autonomy
+    evidence: '`docker-compose.yml` e `DOCKER_README.md`'
+  - skill: Modelagem de banco de dados
+    level: autonomy
+    evidence: '`entity/` — `Person`, `Region`, `CriterionLevel`, `AlertLog`'
+  - skill: Vue.js 3
+    level: help
+    evidence: Repositório de frontend do projeto
+  - skill: Nginx e proxy reverso
+    level: help
+    evidence: '`nginx.conf` do frontend'
+  - skill: CI/CD com GitHub Actions
+    level: help
+    evidence: Workflow `pr-description`
+softSkills:
+  - title: Autoridade sem mandato.
+    text: >-
+      Eu e mais dois colegas saímos do grupo de nove pessoas do semestre anterior justamente pela morosidade da equipe, e entramos num grupo menor. O perfil do problema mudou de forma: no lugar de gente parada, encontramos gente que propunha muita ideia e entregava pouco. A diferença decisiva em relação ao semestre anterior é que este grupo nunca tinha definido critério de permanência: no 3º semestre havia uma regra escrita que eu pude invocar para conduzir um desligamento, e aqui não havia regra nenhuma, então não havia o que aplicar. Como éramos três recém-chegados, também nos sentimos acuados para propor uma do zero. Faltou coragem, e o resultado foi que os módulos críticos do sistema ficaram concentrados em nós três. Aprendi que critério de permanência se pactua na entrada, enquanto ninguém ainda está sendo cobrado por ele — depois que o problema aparece, qualquer regra proposta vira acusação pessoal.
+  - title: Adaptabilidade sob requisito imposto.
+    text: >-
+      A troca de PostgreSQL para Oracle veio como requisito do semestre logo no início, antes de o backend estar funcionando. O custo foi refazer o planejamento e descobrir os drivers e a configuração corretos para o Oracle, além de ajustar a geração de ID, o Wallet no container e a modelagem que eu já tinha começado. Por ter acontecido cedo, a mudança não bloqueou ninguém do time.
+  - title: Contrapeso técnico às ideias do grupo.
+    text: >-
+      Com o papel de PO ocupado por um dos colegas que vieram comigo, eu servia como uma segunda cabeça pensando do lado do código: quando os colegas mais "sonhadores" da equipe cogitavam prometer ao cliente mais do que a stack ou o prazo permitiam, era eu quem questionava a viabilidade técnica antes que a ideia virasse compromisso. Esse contrapeso, somado a definir o padrão de commit, o prazo de branch e o code review obrigatório, foi a forma que encontrei de dar previsibilidade a uma equipe em que eu não tinha autoridade formal para cobrar ninguém. Foi a primeira vez que usei análise técnica e processo como substituto de autoridade, e funcionou melhor do que a cobrança direta que eu não me sentia à vontade para fazer.

@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ApisOverview from '../../../components/apis/ApisOverview.astro';
+import { APIS_OVERVIEW } from '../../../data/apis';
+---
+
+<BaseLayout locale="pt-br" title={`${APIS_OVERVIEW.title} | Davi Soares`} description={APIS_OVERVIEW.description} languageHrefs={{ en: '/' }}>
+  <ApisOverview />
+</BaseLayout>

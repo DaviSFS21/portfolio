@@ -1,0 +1,89 @@
+semester: 6
+period: 2/2026
+title: Índice
+tagline: Gestão Documental Inteligente
+summary: >-
+  Plataforma de ingestão, classificação e busca de documentos técnicos, com classificador neural e modelo de linguagem rodando localmente para preservar o sigilo do cliente.
+partner:
+  name: Akaer
+  short: Akaer
+  href: https://akaer.com.br/
+role: Desenvolvedor
+stack: [Python, Django, PyTorch, scikit-learn, Ollama, PostgreSQL, MongoDB, Vue.js 3]
+repository:
+  label: Pragma-Co/indice
+  href: https://github.com/Pragma-Co/indice
+context:
+  - >-
+    O parceiro foi a [Akaer](https://akaer.com.br/), empresa de engenharia e tecnologia que atua nos setores aeroespacial, de defesa e industrial.
+  - >-
+    A gestão de documentos técnicos na Akaer era inteiramente manual: o profissional lia cada documento, associava-o às normas e aos arquivos semelhantes já existentes na base e atribuía os rótulos que permitiriam encontrá-lo depois. Pelo volume e pela complexidade dos conceitos envolvidos, o processo consumia horas de trabalho especializado e era sujeito a erro. Some-se a isso o fato de que boa parte desse material, num cliente dos setores de defesa e aeroespacial, não pode circular fora da empresa.
+  - >-
+    A solução foi o Índice, uma plataforma de ingestão, classificação e busca de documentos técnicos. Cada arquivo enviado é classificado automaticamente, recebe título e resumo gerados por modelo de linguagem e passa a ser recuperável por busca, com controle de acesso por perfil.
+technologies:
+  - name: PyTorch
+    text: >-
+      Base da rede neural de classificação. O modelo roda em CPU dentro do próprio container do backend, sem GPU e sem chamada a serviço externo, que era a condição imposta pelo cliente.
+  - name: scikit-learn
+    text: >-
+      Vetorização TF-IDF do texto dos documentos, que alimenta a rede, e divisão estratificada da base entre treino e avaliação.
+  - name: Ollama com Llama 3.2 1B
+    text: >-
+      Gerou título e resumo localmente. Um modelo de 1 bilhão de parâmetros cabe na máquina do cliente, e esse foi o critério de escolha: o conteúdo do documento não deixa a infraestrutura.
+  - name: Django com PostgreSQL e MongoDB
+    text: >-
+      O relacional guarda os metadados estruturados de documento, revisão e permissão; o MongoDB guarda o conteúdo não estruturado extraído dos arquivos.
+  - name: Docker
+    text: >-
+      Empacotou backend, bancos e Ollama, garantindo que o modelo treinado rodasse igual em qualquer máquina do time e na do cliente.
+  - name: GitHub Actions
+    text: >-
+      Integração contínua validando build, padrão de commit, lint e testes a cada Pull Request.
+contributions:
+  - title: Meu papel e o classificador de documentos.
+    text: >-
+      Atuei como desenvolvedor e assumi o modelo de classificação automática, que era a entrega central do semestre. Construí o pipeline inteiro — pré-processamento do texto, vetorização TF-IDF com 5.000 features e uma rede neural em PyTorch com tronco compartilhado e três saídas, que classificam de uma vez disciplina, tipo de documento e área. Substituí modelos separados por campo por essa rede única, apliquei balanceamento de classes e parada antecipada, e o modelo final chegou a 93,8% de acurácia em disciplina e em tipo de documento e 88,5% em área.
+  - title: Destilação para contornar a falta de dados.
+    text: >-
+      A Akaer não forneceu base rotulada suficiente para treinar, e a base que montamos à mão também não bastou. Usei então um modelo de linguagem maior para rotular os documentos e treinei a rede pequena com esses rótulos, chegando a 565 documentos de treino. Foi a decisão que destravou o semestre: sem ela, não havia classificador.
+  - title: Sigilo como requisito de arquitetura.
+    text: >-
+      Num primeiro momento usei a API do Groq como solução paliativa para sugerir os metadados. O próprio cliente criticou a abordagem pela falta de sigilo, já que o conteúdo do documento saía para um serviço de terceiros. Troquei então a sugestão pelo classificador local e integrei o Ollama para gerar resumo em português e título derivado dele, com resposta em streaming — nenhum documento deixa mais a infraestrutura.
+  - title: Exclusão de usuário que sobrevive ao backup (LGPD).
+    text: >-
+      A LGPD era o tema do semestre, e excluir a conta não bastava, porque qualquer restore de backup a traria de volta. Criei um banco PostgreSQL separado, em container próprio e fora do restore da aplicação, que guarda só o hash HMAC do e-mail de cada conta excluída, sem dado pessoal. Depois de um restore, o comando `reapply_user_erasures` compara as contas restauradas com esse registro e reaplica a anonimização ou a exclusão, gravando cada reaplicação no log de auditoria.
+  - title: Integração contínua.
+    text: >-
+      Configurei os quatro workflows do projeto: build da imagem do backend, verificação do padrão das mensagens de commit, lint e execução dos testes, todos disparados a cada Pull Request.
+hardSkills:
+  - skill: Redes neurais com PyTorch
+    level: help
+    evidence: '`classifier/network.py` — tronco compartilhado e três cabeças de classificação'
+  - skill: Pré-processamento e vetorização de texto
+    level: help
+    evidence: '`classifier/text_preprocessing.py` e `tfidf_input.py`'
+  - skill: Treino e avaliação de modelos
+    level: help
+    evidence: '`classifier/neural_training.py`, `evaluation.py` e as métricas em `classifier_artifacts/metadata.json`'
+  - skill: Rotulagem assistida por LLM e destilação
+    level: help
+    evidence: '`classifier/dataset.py` e o catálogo de rótulos em `catalog.json`'
+  - skill: Execução local de LLM com Ollama
+    level: autonomy
+    evidence: '`core/ollama_client.py` — geração de título e resumo em streaming'
+  - skill: Adequação à LGPD (eliminação de dados)
+    level: autonomy
+    evidence: '`core/services/user_erasure_reapplication_service.py`, `excluded_identifier_service.py` e a seção de restore em `infra/README.md`'
+  - skill: CI com GitHub Actions
+    level: autonomy
+    evidence: '`.github/workflows/` — `build`, `commit-lint`, `lint` e `test`'
+softSkills:
+  - title: Resposta à crítica do cliente.
+    text: >-
+      A Akaer apontou que a solução paliativa expunha o conteúdo dos documentos a um serviço de terceiros. Em vez de defender o atalho que eu mesmo tinha escolhido, tratei a crítica como requisito e redesenhei a sugestão de metadados para rodar inteiramente dentro do sistema. Num cliente de defesa, sigilo não é etapa final de projeto: é premissa da primeira versão, e eu só entendi isso depois de ouvir do cliente.
+  - title: Aprender em terreno novo, e o custo de fazer isso sozinho.
+    text: >-
+      Era a primeira vez que eu treinava um modelo de classificação, e passei boa parte do semestre quebrando a cabeça por conta própria — inclusive na falta de dados, que era o problema mais difícil. O conhecimento estava disponível nos professores e eu não fui buscar. É o mesmo padrão do 5º semestre, quando demorei a validar a estratégia de deploy com o orientador, e reconhecer a repetição foi o que me fez perceber que não era falta de acesso, e sim resistência a pedir ajuda.
+  - title: Decidir pesando a consequência antes, não depois.
+    text: >-
+      Foi o semestre com menos atrito de equipe de toda a trajetória e a entrega saiu antes do prazo, e isso não foi sorte: quase tudo que importou foi decidido antes de o projeto começar. O grupo combinou na entrada que levaria o projeto a sério, fixou os critérios de permanência para que pudéssemos cobrar uns aos outros de forma acordada — sustentados pelo Scrum Warden, que eu havia construído no semestre anterior — e escolheu as tecnologias com produtividade como critério explícito, não por preferência. É a resposta direta ao que faltou no 4º semestre, quando entrei num grupo sem critério nenhum e não tive o que invocar. A exceção foi o classificador, onde eu avancei por tentativa e erro em vez de medir o terreno antes.

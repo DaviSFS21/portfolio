@@ -1,0 +1,109 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { ProjectHero } from '../../design-system/components/ProjectHero';
+import { ProjectFacts } from '../project/ProjectFacts';
+import { ArticleSection, Prose, PullQuote } from '../../design-system/components/Article';
+import { NextProject } from '../../design-system/components/NextProject';
+import SkillsTable from './SkillsTable.astro';
+import { inline } from './inline';
+import { apisHref } from '../../i18n/routes';
+import { APIS_OVERVIEW } from '../../data/apis';
+import '../../styles/apis.css';
+
+interface Props {
+  entry: CollectionEntry<'apis'>;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const ordinal = `${data.semester}º semestre`;
+
+const all = (await getCollection('apis')).sort((a, b) => a.data.semester - b.data.semester);
+const next = all.find((e) => e.data.semester === data.semester + 1);
+
+const nextCard = next
+  ? {
+      variant: 'half' as const,
+      title: next.data.title,
+      description: [`${next.data.semester}º semestre · ${next.data.period} · ${next.data.partner.short}`, next.data.summary],
+      href: apisHref(next.id),
+    }
+  : {
+      variant: 'half' as const,
+      title: APIS_OVERVIEW.title,
+      description: ['Visão geral dos seis semestres, o fio condutor entre eles e a evolução dos temas CliftonStrengths.'],
+      href: apisHref(),
+    };
+
+const facts = [
+  { label: 'Semestre', value: `${ordinal} · ${data.period}` },
+  { label: 'Parceiro', value: data.partner.name, href: data.partner.href },
+  { label: 'Meu papel', value: data.role },
+  { label: 'Stack', value: data.stack.join(' · ') },
+  { label: 'Repositório', value: data.repository.label, href: data.repository.href },
+];
+
+const subtitle = data.tagline ? `${data.tagline} · ${ordinal}` : `${ordinal} · ${data.period}`;
+---
+
+<ProjectHero title={data.title} subtitle={subtitle} lang="pt" scrollLabel="API" />
+<div id="conteudo">
+  <nav class="api-back ds-container" aria-label="Navegação">
+    <a class="ds-back-link" href={apisHref()}><span aria-hidden="true">←</span> {APIS_OVERVIEW.title}</a>
+  </nav>
+  <ProjectFacts lang="pt" facts={facts} />
+
+  <ArticleSection number="01" title="O projeto">
+    <Prose>
+      {data.context.map((p) => <p set:html={inline(p)} />)}
+    </Prose>
+  </ArticleSection>
+
+  <ArticleSection number="02" title="Tecnologias utilizadas">
+    <Prose>
+      <ul class="api-list">
+        {
+          data.technologies.map((t) => (
+            <li>
+              <strong set:html={inline(t.name)} /> — <span set:html={inline(t.text)} />
+            </li>
+          ))
+        }
+      </ul>
+    </Prose>
+  </ArticleSection>
+
+  <ArticleSection number="03" title="Contribuições pessoais">
+    <Prose>
+      <ul class="api-list">
+        {
+          data.contributions.map((c) => (
+            <li>
+              <strong set:html={inline(c.title)} /> <span set:html={inline(c.text)} />
+            </li>
+          ))
+        }
+      </ul>
+    </Prose>
+  </ArticleSection>
+
+  <ArticleSection number="04" title="Hard skills">
+    <SkillsTable skills={data.hardSkills} />
+  </ArticleSection>
+
+  <ArticleSection number="05" title="Soft skills">
+    <Prose>
+      <ul class="api-list">
+        {
+          data.softSkills.map((s) => (
+            <li>
+              <strong set:html={inline(s.title)} /> <span set:html={inline(s.text)} />
+            </li>
+          ))
+        }
+      </ul>
+    </Prose>
+    {data.closing && <PullQuote>{data.closing}</PullQuote>}
+  </ArticleSection>
+</div>
+<NextProject lang="pt" title={next ? 'Próxima API' : 'Voltar ao início'} project={{ ...nextCard, newTab: false }} />

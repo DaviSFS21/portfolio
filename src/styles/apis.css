@@ -1,0 +1,59 @@
+.api-back { padding-top: var(--space-30); }
+
+.ds-prose code, .api-table code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--color-gray);
+  overflow-wrap: anywhere;
+}
+
+.api-list { list-style: none; padding-left: 0; }
+.api-list li { padding-left: var(--space-20); border-left: 2px solid var(--line); margin-bottom: 1.2em; }
+.api-list li:last-child { margin-bottom: 0; }
+
+.api-skills, .api-strengths { width: 100%; min-width: 0; max-width: var(--content-width); margin: 0 auto; }
+
+.api-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-10) var(--space-30); margin: 0 0 var(--space-20); }
+.api-legend dt { margin-bottom: 4px; }
+.api-legend dd { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+
+.api-note { margin: 0 0 var(--space-20); font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.api-strengths .api-note { margin: var(--space-10) 0 0; }
+.api-note a { color: var(--link); }
+
+.api-level { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 15px; font-weight: 500; white-space: nowrap; color: var(--ink); }
+.api-level::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--color-secondary); }
+.api-level--autonomy::before { background: var(--color-secondary); }
+
+.api-table { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--ink); border-top: var(--rule-thick) solid var(--ink); }
+.api-table th, .api-table td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.api-table thead th { font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: 0.04em; color: var(--ink-muted); }
+.api-table tbody th { font-weight: 600; }
+.api-table--skills tbody th { width: 32%; }
+.api-table--skills td:nth-child(2) { width: 26%; }
+
+.api-strengths-title { margin: 0 0 var(--space-10); font-family: var(--font-display); font-size: 32px; line-height: 1.2; color: var(--ink); }
+.api-scroll { position: relative; overflow-x: auto; }
+.api-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.api-table--strengths { min-width: 640px; }
+.api-cell-domain { color: var(--ink-muted); }
+.api-table .api-cell-mark { width: 48px; padding-right: 0; text-align: center; }
+.api-mark--yes { color: var(--ink); font-weight: 600; }
+.api-mark--no { color: var(--ink-muted); }
+
+.api-semesters .ds-card--half { justify-content: center; }
+
+.api-teaser { background: var(--surface); color: var(--ink); padding: var(--space-100) 0; text-align: center; }
+.api-teaser-lead { margin: 0 auto; }
+.api-teaser-action { margin-top: var(--space-30); }
+
+@media (max-width: 720px) {
+  .api-table--skills thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .api-table--skills, .api-table--skills tbody, .api-table--skills tr, .api-table--skills th, .api-table--skills td { display: block; width: auto !important; }
+  .api-table--skills tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .api-table--skills th, .api-table--skills td { padding: 2px 0; border: 0; }
+  .api-table--skills td[data-label="Evidência"]::before { content: attr(data-label) ": "; color: var(--ink-muted); }
+  .api-teaser { padding: var(--space-60) 0; }
+}

@@ -1,0 +1,101 @@
+semester: 5
+period: 1/2026
+title: Lunae
+tagline: Data Warehouse Corporativo
+summary: >-
+  Data warehouse corporativo em star schema que centraliza dados de vários departamentos, entregue on-premise como imagem de VM pronta para ativação.
+partner:
+  name: SIATT
+  short: SIATT
+  href: https://www.siatt.com.br/
+role: Desenvolvedor
+stack: [Python, Django, PostgreSQL, Vue.js, TypeScript, Packer, QEMU, Nginx, GitHub Actions, Locust]
+repository:
+  label: 23deFevereiro/FATEC-API-5-Semestre
+  href: https://github.com/23deFevereiro/FATEC-API-5-Semestre
+context:
+  - >-
+    O parceiro foi a [SIATT](https://www.siatt.com.br/), empresa do setor de defesa. Por lidar com dados sensíveis, a empresa exigia que a aplicação rodasse inteiramente on-premise, sem que o dashboard ou seus dados transitassem pela internet.
+  - >-
+    A SIATT não tinha uma fonte única de verdade: informações de diferentes departamentos viviam espalhadas, sem um modelo comum que permitisse cruzar dados entre áreas. A demanda era um data warehouse que centralizasse essas informações e servisse de base analítica para toda a empresa.
+  - >-
+    A solução foi o **Lunae**, um data warehouse com backend em Django e frontend em Vue.js/TypeScript, modelado em star schema sobre PostgreSQL. Como o deploy não podia depender de internet nem de acesso remoto contínuo da equipe, a entrega incluiu uma imagem de VM pronta para ativação, provisionada via Packer e configurada automaticamente no primeiro boot via cloud-init.
+technologies:
+  - name: Django
+    text: >-
+      Não era minha stack mais forte até então (vinha de dois semestres em Spring Boot), mas ainda assim acabei como peça central do desenvolvimento, o que exigiu ritmo de aprendizado acelerado dentro do próprio projeto.
+  - name: PostgreSQL com modelagem em star schema
+    text: >-
+      Organizou os dados em tabelas fato e dimensão para sustentar consultas analíticas entre departamentos, em vez de um modelo puramente transacional.
+  - name: Packer com builder QEMU/KVM
+    text: >-
+      Construiu uma imagem de disco reprodutível a partir do Ubuntu 24.04 cloud image, eliminando a instalação manual a cada ativação. A imagem sai em `qcow2` e é convertida para VDI, formato que o time de TI da SIATT consegue importar direto.
+  - name: Cloud-init (datasource NoCloud)
+    text: >-
+      Configurou rede, banco e variáveis de ambiente da aplicação automaticamente no primeiro boot da VM, via seed ISO entregue ao time de TI do cliente.
+  - name: Nginx e Gunicorn
+    text: >-
+      O nginx serve o build estático do Vite e faz proxy reverso para o Gunicorn, que escuta apenas em `127.0.0.1:8000`. Num cliente de defesa, isso significa que o Django não fica exposto à rede mesmo se o firewall da VM for mal configurado.
+  - name: GitHub Actions
+    text: >-
+      Transformou a geração da imagem em pipeline: o build que antes eu rodava na mão virou um workflow disparável por versão, o que tornou a imagem reproduzível por qualquer pessoa do time.
+  - name: Locust
+    text: >-
+      Teste de carga que serviu de base para o parecer de dimensionamento. Sem número medido, a discussão sobre recursos com o cliente seria opinião contra opinião.
+  - name: NestJS, React/TypeScript e PostgreSQL (Scrum Warden)
+    text: >-
+      Sistema próprio que construí para automatizar a contabilização dos critérios de permanência da equipe.
+contributions:
+  - title: Meu papel e a modelagem do data warehouse.
+    text: >-
+      Comecei como Scrum Master e, ainda na primeira semana, passei a desenvolvedor depois que o time identificou que a demanda técnica do projeto pedia mais força nessa frente. Construí o star schema do projeto, organizando os dados da SIATT em tabelas fato e dimensão para sustentar o papel do Lunae como fonte única de verdade entre departamentos.
+  - title: Pipeline de deploy on-premise.
+    text: >-
+      Defini e implementei a estratégia de entrega via imagem de VM. Montei o build Packer com QEMU/KVM sobre o Ubuntu 24.04, com um script de provisionamento que instala a stack, cria usuário de serviço sem shell, publica o backend em venv e o frontend estático, configura o site do nginx e registra o Gunicorn como unidade systemd. O cloud-init assume no primeiro boot, de modo que o time de TI da SIATT apenas ativa a VM e a integra à rede interna, sem depender de mim para instalação.
+  - title: Automação da geração da imagem.
+    text: >-
+      Levei o build para um workflow de GitHub Actions: habilita KVM no runner, compila o frontend, empacota back e front, instala Packer e QEMU, gera uma chave SSH efêmera injetada no cloud-init só para o build, converte `qcow2` para VDI e publica a imagem versionada em um bucket de object storage com link de download. O ganho real não foi conveniência, e sim reprodutibilidade: a imagem deixou de depender da minha máquina.
+  - title: Dimensionamento de capacidade com teste de carga.
+    text: >-
+      O cliente já tinha definido os recursos da VM e meu papel foi dizer se bastavam. Medi três cenários com Locust e escrevi o parecer: com 1 vCPU, 50 usuários simultâneos respondem com p95 de 3,6 s, mas 200 usuários levam o p95 a 11 s, o que inviabiliza o uso; com 4 vCPUs, o mesmo pico volta a 4,0 s e o throughput dobra para 32,5 RPS. Recomendei manter 1 vCPU até o 12º mês e provisionar 4 antes do 13º, e documentei também o que não precisava mudar — RAM, nginx e o banco, que no pico não passou de quatro conexões ativas.
+  - title: Scrum Warden.
+    text: >-
+      Ainda na semana como Scrum Master, formalizei os critérios de permanência da equipe em documento (sistema de pontos por sprint, limites e consequências) e construí uma aplicação própria — NestJS, React com TypeScript e PostgreSQL, containerizada com Docker — para contabilizar essas regras automaticamente, em vez de depender de planilha manual.
+hardSkills:
+  - skill: Django
+    level: help
+    evidence: '`API_5_SEM_BACK/api/`'
+  - skill: Modelagem dimensional (star schema)
+    level: help
+    evidence: '`api/models/` — oito dimensões `dim_*` e quatro fatos `fato_*`'
+  - skill: Packer e provisionamento de imagens
+    level: autonomy
+    evidence: '`infra/packer/lunae.pkr.hcl` e `scripts/install.sh`'
+  - skill: Cloud-init
+    level: autonomy
+    evidence: '`infra/packer/cloud-init/user-data.example` e `examples/`'
+  - skill: Nginx e Gunicorn em produção
+    level: autonomy
+    evidence: '`infra/packer/files/nginx-site.conf` e `lunae-backend.service`'
+  - skill: CI/CD com GitHub Actions
+    level: autonomy
+    evidence: '`.github/workflows/build-image.yml`'
+  - skill: Teste de carga com Locust
+    level: help
+    evidence: '`docs/deploy.md`, seção 2.2 — RPS, p50 e p95 por cenário'
+  - skill: Dimensionamento de capacidade
+    level: help
+    evidence: '`docs/deploy.md`, seção 2 — parecer de vCPUs e justificativa'
+  - skill: NestJS
+    level: autonomy
+    evidence: Repositório do Scrum Warden
+softSkills:
+  - title: Equipe com critério pactuado na entrada.
+    text: >-
+      Eu e os dois colegas que me acompanham desde o início do curso entramos no semestre já com critérios de permanência sérios definidos, corrigindo o que faltou no 4º semestre: pactuar regra de convivência desde o início, não depois que o problema aparece. Foi um alívio real ter uma equipe que de fato funcionava nesse aspecto, mesmo que, tecnicamente, o grupo não tenha sido tão eficiente.
+  - title: Demora em validar decisão técnica.
+    text: >-
+      Levei tempo demais para validar a estratégia de deploy on-premise com o professor orientador, o que só piorou a situação — eu vinha de uma concepção limitada, habituado a deploy em VMs de nuvem, e isso tornou o problema mais difícil do que precisava ser. Olhando do sexto semestre, eu teria buscado validação bem mais cedo.
+  - title: O custo de escolher a entrega pelo conforto do cliente.
+    text: >-
+      Optei pela imagem de VM porque era o que o hypervisor da SIATT consumia direto, sem que o TI tivesse trabalho. A decisão estava certa do ponto de vista do cliente e cara do meu: achar uma imagem base que servisse, resolver a instalação dentro do build e acertar o cloud-init consumiu semanas de tentativa e erro, e o histórico de commits registra isso em commits de depuração. Olhando do sexto semestre, eu pelo menos colocaria na mesa a alternativa de um instalável autocontido antes de assumir o formato mais pesado — não porque a escolha tenha sido errada, mas porque eu nunca comparei o custo das duas.

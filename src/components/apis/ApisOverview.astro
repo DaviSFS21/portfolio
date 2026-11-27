@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import { ProjectHero } from '../../design-system/components/ProjectHero';
+import { FactSheet } from '../../design-system/components/FactSheet';
+import { ArticleSection, Prose } from '../../design-system/components/Article';
+import { ProjectsSection } from '../../design-system/components/ProjectsSection';
+import { ProjectCard } from '../../design-system/components/ProjectCard';
+import StrengthsTable from './StrengthsTable.astro';
+import { inline } from './inline';
+import { apisHref } from '../../i18n/routes';
+import { APIS_OVERVIEW } from '../../data/apis';
+import '../../styles/apis.css';
+
+const apis = (await getCollection('apis')).sort((a, b) => a.data.semester - b.data.semester);
+const o = APIS_OVERVIEW;
+---
+
+<ProjectHero title={o.title} subtitle={o.subtitle} lang="pt" scrollLabel="APIs" />
+<div id="conteudo">
+  <FactSheet lang="pt" facts={o.facts} />
+
+  <ArticleSection number="01" title="O que é a API">
+    <Prose>
+      {o.concept.map((p) => <p set:html={inline(p)} />)}
+    </Prose>
+  </ArticleSection>
+
+  <ArticleSection number="02" title="Sobre mim">
+    <Prose>
+      {o.about.map((p) => <p set:html={inline(p)} />)}
+    </Prose>
+  </ArticleSection>
+</div>
+
+<ProjectsSection lang="pt" id="semestres" title="Os seis semestres" className="api-semesters">
+  {
+    apis.map((api) => (
+      <ProjectCard
+        variant="half"
+        newTab={false}
+        title={api.data.title}
+        description={[`${api.data.semester}º semestre · ${api.data.period}`, `${api.data.partner.short} · ${api.data.role}`, api.data.summary]}
+        href={apisHref(api.id)}
+      />
+    ))
+  }
+</ProjectsSection>
+
+<ArticleSection number="03" title="Fio condutor dos seis semestres">
+  <Prose>
+    {o.thread.map((p) => <p set:html={inline(p)} />)}
+  </Prose>
+  <StrengthsTable />
+</ArticleSection>
+
+<ArticleSection number="04" title="Agradecimento">
+  <Prose>
+    {o.thanks.map((p) => <p set:html={inline(p)} />)}
+  </Prose>
+</ArticleSection>
