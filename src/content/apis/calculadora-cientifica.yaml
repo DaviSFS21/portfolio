@@ -1,0 +1,74 @@
+semester: 1
+period: 1/2024
+title: Calculadora Científica
+summary: >-
+  Calculadora científica para rotinas contábeis, construída primeiro em VisualG e depois em TypeScript, na primeira experiência da turma com sprints, backlog e entrega periódica.
+partner:
+  name: Fatec SJC (CADI)
+  short: Fatec SJC (CADI)
+role: Desenvolvedor
+stack: [VisualG 3.0, TypeScript, Node.js, GitHub]
+repository:
+  label: SQLutions-FATEC/API-1-Semestre
+  href: https://github.com/SQLutions-FATEC/API-1-Semestre
+context:
+  - >-
+    O parceiro deste semestre foi a própria Faculdade de Tecnologia de São José dos Campos – Prof. Jessen Vidal, por meio do CADI (Centro de Aprendizagem em Desenvolvimento e Integração), atuando como cliente interno.
+  - >-
+    A demanda era uma calculadora científica capaz de resolver operações básicas e complexas que apareciam em rotinas contábeis do dia a dia, até então resolvidas em ferramentas separadas ou à mão. O desafio real do semestre, porém, era anterior ao produto: era a primeira vez que a turma organizava trabalho em equipe sob o modelo de API, com sprints, backlog e entrega periódica.
+  - >-
+    A solução foi construída em duas etapas deliberadas. Primeiro em VisualG (Portugol), para que o grupo fechasse a lógica de cada operação antes de discutir sintaxe. Depois em TypeScript, na versão funcional, com menu de navegação, conversão entre bases numéricas, cálculos financeiros e equação do segundo grau.
+technologies:
+  - name: VisualG 3.0 (Portugol)
+    text: >-
+      Permitiu validar a lógica das operações com o grupo inteiro, incluindo quem ainda não programava, antes de qualquer decisão de linguagem. Foi o que manteve a discussão em cima do algoritmo e não da ferramenta.
+  - name: TypeScript
+    text: >-
+      Escolhido justamente pela tipagem estática. Em JavaScript ou Python, nada nos obrigaria a definir a estrutura do dado que entrava em cada operação; a tipagem forçou esse pensamento desde o primeiro módulo e reduziu erro de conversão silencioso nos cálculos.
+  - name: Node.js com `ts-node`
+    text: >-
+      Ambiente de execução que permitia rodar o TypeScript direto, sem etapa de build, mantendo o ciclo de teste curto para um time que estava aprendendo a linguagem.
+  - name: Git e GitHub
+    text: >-
+      Versionamento e organização das tarefas em backlog, primeira experiência do grupo com histórico de código compartilhado.
+contributions:
+  - title: Meu papel e a configuração do projeto.
+    text: >-
+      Atuei como desenvolvedor e assumi a preparação do ambiente: `package.json` com `typescript` e `ts-node`, `.gitignore` e a estrutura de pastas que o restante do time passou a usar. Fiz isso porque havia colegas mais experientes no grupo e ninguém tomou a frente; era uma tarefa que travava todo mundo até alguém fazer.
+  - title: Conversão de bases numéricas.
+    text: >-
+      Escrevi o módulo `conversaoDeBase.ts` com as conversões entre binário, octal, decimal e hexadecimal, nas duas versões do projeto, incluindo validação de entrada e tratamento de erro para valores inválidos em cada base. Foi o módulo que mais exigia lógica pura e me candidatei a ele por isso, mesmo sem dominar a linguagem ainda.
+  - title: Menu e controle de fluxo.
+    text: >-
+      Implementei `menu.ts` e `index.ts`, com os laços de repetição, estruturas de decisão e o encadeamento entre as operações. É o arquivo que amarra a aplicação e por onde todo módulo dos colegas passava para ser acessado.
+  - title: Cálculos financeiros, equação do 2º grau e refatoração.
+    text: >-
+      Desenvolvi o módulo de juros simples e compostos em `juros.ts`, unificando operações que estavam espalhadas em arquivos separados, e o cálculo de segundo grau com tratamento do discriminante. Também padronizei nomes e corrigi bugs de interface ao longo das sprints.
+hardSkills:
+  - skill: Lógica de programação (VisualG)
+    level: autonomy
+    evidence: '`VisualG/calculadora_cientifica.alg`'
+  - skill: TypeScript
+    level: help
+    evidence: '`TypeScript/operacoesLogicas/conversaoDeBase.ts`'
+  - skill: Modularização de código
+    level: autonomy
+    evidence: '`TypeScript/menu.ts` e `index.ts` encadeando `operacoesLogicas/`'
+  - skill: Git e GitHub
+    level: autonomy
+    evidence: Histórico e backlog do repositório do semestre
+  - skill: Tratamento e validação de entrada
+    level: autonomy
+    evidence: 'Validação por base em `conversaoDeBase.ts`; discriminante em `funcaoSegundoGrau.ts`'
+softSkills:
+  - title: Absorção de trabalho alheio no lugar do confronto.
+    text: >-
+      O grupo tinha dez pessoas e parte delas estava concentrada em emprego ou em outras disciplinas, deixando tarefas paradas perto do fim da sprint. Diante disso eu entregava pela pessoa em vez de levar a ausência ao grupo ou ao professor. A entrega do semestre saiu, mas o problema não foi tratado, só reabsorvido — e voltou nos dois semestres seguintes com o mesmo formato. Hoje, olhando do sexto semestre, sei que essa não era generosidade, era falta de disposição para uma conversa difícil aos 18 anos.
+  - title: Iniciativa técnica em terreno desconhecido.
+    text: >-
+      Eu havia acabado de sair do ensino médio e escolhi deliberadamente entrar como desenvolvedor, e não em papel de gestão, para aprender ao lado de colegas mais experientes. Ainda assim, quando apareceu o módulo de conversão de bases, que era o mais exigente em lógica, me candidatei antes de saber se daria conta. A lógica que eu trazia do técnico em informática cobriu a parte algorítmica e o TypeScript eu aprendi durante a implementação.
+  - title: Disciplina de organização desde o início.
+    text: >-
+      Adotei mensagens de commit descritivas (`feat`, `fix`, `refactor`) e insisti em padronização de código já no primeiro semestre, o que tornou o histórico rastreável quando precisamos achar a origem de um bug. A unificação do `juros.ts` foi um caso concreto disso: reorganizei arquivos que já existiam para reduzir duplicação.
+closing: >-
+  Este semestre é a linha de base da minha trajetória: o Davi que preferiu ficar no papel técnico para observar, que não sabia o que esperar de um projeto em equipe e que resolvia a falta de comprometimento dos outros trabalhando mais. Os semestres seguintes são, em boa parte, a correção desses três pontos.

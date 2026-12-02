@@ -1,0 +1,88 @@
+semester: 3
+period: 1/2025
+title: Sistema de Ponto e Geração de Relatórios
+summary: >-
+  Sistema web de ponto para acompanhar a presença e a jornada de funcionários terceirizados na manutenção de navios, com dashboards, controle de contratos e relatórios.
+partner:
+  name: Altave
+  short: Altave
+  href: https://altave.com.br/
+role: Product Owner
+stack: [Spring Boot, PostgreSQL, Vue.js, Docker, Swagger]
+repository:
+  label: SQLutions-FATEC/API-3-Semestre
+  href: https://github.com/SQLutions-FATEC/API-3-Semestre
+context:
+  - >-
+    O parceiro foi a [Altave](https://altave.com.br/), empresa de monitoramento e inspeção com uso de aeróstatos e visão computacional. Foi o primeiro cliente externo real da minha trajetória, com um representante da própria Altave atuando como cliente.
+  - >-
+    Navios têm custo alto de manutenção e o reparo é frequentemente feito por empresa terceirizada. O proprietário precisa acompanhar a presença e a jornada dos funcionários dessa terceirizada para não absorver prejuízo por atraso, e esse controle não existia de forma auditável. A Altave pediu um sistema de ponto que registrasse as movimentações, apresentasse indicadores e gerasse relatórios.
+  - >-
+    A solução foi um sistema web com backend em Spring Boot, frontend em Vue.js e PostgreSQL, com dashboards de movimentação, controle de contratos e exportação de relatórios, empacotado para rodar via Docker Compose.
+technologies:
+  - name: Spring Boot
+    text: >-
+      Estruturou a API REST em camadas e permitiu que o time trabalhasse em controllers e services separados sem colisão. Eu já vinha estudando Spring por fora, o que me colocou como referência técnica do time nesta stack.
+  - name: PostgreSQL
+    text: >-
+      Sustentou o modelo de empresas, funcionários, contratos e movimentações, incluindo as consultas agregadas dos dashboards e o soft delete que preservava histórico de quem saía.
+  - name: Vue.js
+    text: >-
+      Frontend das telas de cadastro, filtro e dashboard, consumindo a API. Foi a camada em que atuei menos e onde declaro dependência de apoio.
+  - name: Docker e Docker Compose
+    text: >-
+      Foi decisão de produto, não conveniência de desenvolvimento: o cliente precisava rodar o sistema sozinho para validar, e um `docker-compose up -d` subia o banco configurado sem que ele instalasse PostgreSQL na máquina.
+  - name: Swagger / OpenAPI
+    text: >-
+      Deu ao cliente e aos professores uma forma de validar os endpoints direto no navegador, sem Postman e sem depender de nós.
+  - name: JPA / Hibernate e Lombok
+    text: >-
+      Reduziram o código repetitivo de acesso a dados e de DTOs, o que importava num semestre em que eu dividia meu tempo entre produto e backend.
+  - name: Jira
+    text: >-
+      Backlog, acompanhamento de sprint e burndown, que era também o material de prestação de contas ao cliente.
+contributions:
+  - title: Meu papel e a negociação de requisitos com cliente externo.
+    text: >-
+      Atuei como Product Owner, agora diante de um cliente de fora da faculdade. Documentei as oito User Stories do projeto com DoR, DoD e critérios de aceite, incluindo regras específicas como validação de datas de contrato, máscara de CNPJ, filtros de movimentação por empresa, funcionário e data, e regras de exportação. Diferente do semestre anterior, o cliente tinha agenda própria e tempo de resposta longo, o que exigiu renegociar escopo e prazo de entrega mais de uma vez ao longo das sprints.
+  - title: Decisões técnicas tomadas em função da validação pelo cliente.
+    text: >-
+      Configurei o Spring com `spring.sql.init.mode=always` e `ddl-auto=create-drop` para que 228 linhas de dados realistas de empresas, funcionários, contratos e movimentações fossem carregadas a cada inicialização. O cliente abria o sistema e já tinha o que validar. A entrega final foi empacotada como `.jar` do backend, `dist` do frontend e `compose.yaml` em uma pasta única, com instalação em três comandos.
+  - title: Desenvolvimento do backend.
+    text: >-
+      Construí a estrutura de controllers, services com interface e implementação, repositories, DTOs e entities, e os CRUDs de Movimentações, Empresas e Funcionários. Desenvolvi o módulo de Analytics com as consultas de registros diários, horas por cargo, contratos a expirar, clock-ins incompletos e funcionários por turno, além do soft delete com filtro nas queries. Olhando do sexto semestre, foi o mesmo desvio de função do 2º semestre, repetido: eu era o Product Owner e, ainda assim, construí a base do backend.
+hardSkills:
+  - skill: Spring Boot
+    level: autonomy
+    evidence: '`controller/`, `service/impl/` e `repository/` do backend'
+  - skill: PostgreSQL
+    level: autonomy
+    evidence: '`src/main/resources/data.sql` — 228 linhas de carga inicial'
+  - skill: Docker / Docker Compose
+    level: autonomy
+    evidence: '`compose.yaml` e `Dockerfile` do backend'
+  - skill: JPA / Hibernate
+    level: autonomy
+    evidence: '`entity/` e `repository/`, com soft delete filtrado nas queries'
+  - skill: Swagger / OpenAPI
+    level: autonomy
+    evidence: Dependência springdoc em `pom.xml`, endpoints anotados
+  - skill: Vue.js
+    level: help
+    evidence: Repositório de frontend do projeto
+  - skill: Escrita de documentação técnica
+    level: autonomy
+    evidence: '`docs/install/README.md` — guia com troubleshooting'
+  - skill: Gestão de produto e negociação de requisitos
+    level: autonomy
+    evidence: '`docs/README.md` e burndowns em `docs/media/`'
+softSkills:
+  - title: Lidar com as consequências.
+    text: >-
+      O integrante que vinha descumprindo os critérios de permanência desde o segundo semestre continuou no grupo, agora com o desgaste visível na equipe. Fui eu, com dois colegas, que levei a decisão de aplicar o critério e desligá-lo, num grupo de nove pessoas em que a maioria era passiva e não colocava posição na mesa. Foram cerca de dez meses entre o primeiro sintoma e a decisão. Aprendi que critério que não se aplica não é critério, e que como PO a responsabilidade de puxar essa conversa era minha, não do professor nem do grupo.
+  - title: Escuta de requisito sem preencher lacuna com interpretação própria.
+    text: >-
+      Com um cliente real, percebi que eu completava as informações que faltavam com o meu próprio entendimento do negócio em vez de voltar e perguntar, o que gerou retrabalho em pontos de regra de negócio. O trabalho de produto foi elogiado pelo cliente ao fim do semestre, mas, olhando do sexto semestre, eu faria diferente: desconstruiria a fala dele, daria alguns passos atrás para entender os conceitos nos termos dele e validaria mais com o professor orientador antes de transformar conversa em User Story.
+  - title: Gestão de dependência externa.
+    text: >-
+      O tempo de resposta do cliente foi a maior fonte de atrito do semestre e travou decisões que eu não podia tomar sozinho. Foi frustrante, e foi também a experiência mais próxima de mercado que tive até aqui: aprendi a manter frentes paralelas andando enquanto uma resposta não chegava, e a registrar por escrito o que estava bloqueado e desde quando.

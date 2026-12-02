@@ -7,6 +7,9 @@ html { color-scheme: dark; scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 
+/* Seasonal hero (FestiveHero): the festive layer sits at z-index -1, above the gradient and below the signature. */
+.ds-hero-festivo { isolation: isolate; }
+
 /* Footer stays at the bottom on short pages. */
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }

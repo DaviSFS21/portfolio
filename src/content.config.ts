@@ -48,4 +48,25 @@ const projects = defineCollection({
   },
 });
 
-export const collections = { projects };
+const apis = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/apis' }),
+  schema: z.object({
+    semester: z.number().int().min(1).max(6),
+    period: z.string(),
+    title: z.string(),
+    tagline: z.string().optional(),
+    summary: z.string(),
+    partner: z.object({ name: z.string(), short: z.string(), href: z.url().optional() }),
+    role: z.string(),
+    stack: z.array(z.string()),
+    repository: z.object({ label: z.string(), href: z.url() }),
+    context: z.array(z.string()),
+    technologies: z.array(z.object({ name: z.string(), text: z.string() })),
+    contributions: z.array(z.object({ title: z.string(), text: z.string() })),
+    hardSkills: z.array(z.object({ skill: z.string(), level: z.enum(['help', 'autonomy']), evidence: z.string() })),
+    softSkills: z.array(z.object({ title: z.string(), text: z.string() })),
+    closing: z.string().optional(),
+  }),
+});
+
+export const collections = { projects, apis };

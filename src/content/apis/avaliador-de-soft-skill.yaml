@@ -1,0 +1,81 @@
+semester: 2
+period: 2/2024
+title: Avaliador de Soft Skill
+summary: >-
+  Aplicação desktop em Java e JavaFX que padronizou a avaliação PACER entre alunos da mesma equipe e automatizou o cálculo das médias.
+partner:
+  name: Fatec SJC (CADI)
+  short: Fatec SJC (CADI)
+role: Product Owner
+stack: [Java, JavaFX, MySQL, JDBC]
+repository:
+  label: SQLutions-FATEC/API-2-Semestre
+  href: https://github.com/SQLutions-FATEC/API-2-Semestre
+context:
+  - >-
+    O parceiro foi novamente a Fatec São José dos Campos por meio do CADI, com os professores das disciplinas P2 e M2 no papel de cliente.
+  - >-
+    O cliente precisava aplicar a avaliação PACER (Proatividade, Autonomia, Colaboração e Entrega de Resultados) entre alunos da mesma equipe. As avaliações vinham sendo feitas em formatos variados, sem cálculo automático de médias, o que consumia tempo excessivo do professor e dificultava comparar resultados entre sprints e entre turmas.
+  - >-
+    A solução foi uma aplicação desktop em Java com JavaFX que padronizou o fluxo de avaliação, automatizou o cálculo das médias e deu ao professor o controle de equipes, sprints e critérios, com exportação dos resultados em CSV.
+technologies:
+  - name: Java
+    text: >-
+      Linguagem exigida pelas disciplinas do semestre e um salto de robustez em relação ao TypeScript do primeiro. Eu já vinha estudando Java por conta, antecipando esse salto, e isso definiu o quanto eu conseguiria apoiar o time tecnicamente.
+  - name: JavaFX
+    text: >-
+      Viabilizou uma aplicação desktop que o professor rodava na própria máquina, sem servidor nem instalação de dependência de rede, o que era o cenário real de uso durante a aula.
+  - name: MySQL
+    text: >-
+      Armazenava equipes, sprints, critérios e notas. A modelagem precisava sustentar o cálculo de média por aluno, por critério e por sprint, que era o coração do produto.
+  - name: JDBC
+    text: >-
+      Conexão direta com o banco, sem ORM. Exigiu escrever e revisar as consultas na mão, o que na prática me deu leitura do custo de cada tela que eu especificava como PO.
+  - name: GitHub com branch por sprint
+    text: >-
+      Organizou a entrega em ciclos fechados e tornou possível revisar código por sprint em vez de acumular tudo no fim.
+contributions:
+  - title: Meu papel, requisitos e backlog junto ao cliente.
+    text: >-
+      Atuei como Product Owner. Conduzi as sessões de dúvidas com os professores a cada sprint e documentei as respostas no repositório, incluindo regras de negócio como o professor definir o limite de pontos por grupo e a avaliação abrir após o fim da sprint com uma semana para conclusão. Escrevi as User Stories com DoR separado por camada — componentes de tela, endpoints e tabelas envolvidas — e defini o DoD de cada sprint.
+  - title: Atuação técnica além do papel de PO.
+    text: >-
+      Fiz boa parte da infraestrutura do backend, implementei o controle de pontuação do aluno com label em tempo real e mudança de cor do botão ao atingir o limite, corrigi a exportação de CSV (conversão de float para int na nota e ajuste do path de download), criei o alerta de confirmação de exclusão de aluno e as seeds do banco. Era o time que mais precisava de apoio técnico e eu era quem tinha mais afinidade com Java. Olhando do sexto semestre, leio isso como desvio de função, não como mérito.
+  - title: Revisão e merge de aproximadamente 15 Pull Requests.
+    text: >-
+      Assumi o papel de revisor do time, o que na prática me deu controle de qualidade do que entrava na main e visibilidade de quem estava produzindo.
+  - title: Manual de usuário.
+    text: >-
+      Foi a primeira vez que o grupo produziu documentação voltada a quem ia usar o sistema, e não a quem ia desenvolvê-lo. Escrevê-lo me obrigou a percorrer o produto inteiro pela ótica do professor.
+hardSkills:
+  - skill: Java
+    level: autonomy
+    evidence: '`src/main/java/app/` — controllers, DAOs e models'
+  - skill: JavaFX
+    level: help
+    evidence: '`app/controllers/SetScoreController.java`'
+  - skill: MySQL
+    level: autonomy
+    evidence: '`src/main/resources/assets/sql/schema.sql` e `default_dump.sql` (seeds)'
+  - skill: JDBC
+    level: autonomy
+    evidence: '`app/helpers/DatabaseConnection.java` e as classes de `app/DAOs/`'
+  - skill: Escrita de User Stories com DoR e DoD
+    level: autonomy
+    evidence: Documentação de requisitos em `docs/`
+  - skill: Priorização de backlog
+    level: help
+    evidence: Backlog por sprint no repositório
+  - skill: Documentação para usuário final
+    level: autonomy
+    evidence: '`docs/guide/README.md`'
+softSkills:
+  - title: O custo de decidir por afinidade.
+    text: >-
+      O integrante com mais experiência em backend passou a descumprir os critérios de permanência da equipe, faltando a reuniões e não entregando o que assumia. Eu insisti em mantê-lo, por afinidade pessoal, e o grupo passou por cima do próprio critério. O resultado foi previsível: a ausência dele recaiu sobre quem estava presente, e fui eu que assumi a lacuna técnica no backend — a mesma atuação que, olhando do sexto semestre, considero desvio do meu papel. O problema não foi resolvido neste semestre; ficou pendente até a API seguinte.
+  - title: Aprender um papel sem saber por onde começar.
+    text: >-
+      Assumi como PO sem referência prática do que o papel exigia e passei as primeiras sprints perdido, sem saber se meu trabalho era documentar, priorizar, cobrar ou programar. O que me tirou disso foi o cliente ser um professor da Fatec, disponível e didático, que respondia dúvida no mesmo dia. Documentar cada resposta no repositório virou meu método de reduzir ambiguidade, e é o hábito que sustentou meu trabalho de produto nos semestres seguintes.
+  - title: Autocrítica sobre delimitação de papel.
+    text: >-
+      Terminei o semestre com uma entrega sólida em requisitos, backlog e manual, e ao mesmo tempo com a percepção de que boa parte da minha energia foi para código que não era minha responsabilidade. Reconhecer isso foi mais útil do que o resultado da entrega: a proatividade que funcionou no primeiro semestre, aplicada no papel de PO, virou acúmulo de função e enfraqueceu meu trabalho de produto. O que ficou de fora foi justamente o núcleo do papel: aprofundar as regras de negócio e explorar o cliente. Era o cliente mais acessível que eu teria em toda a graduação — um professor da própria Fatec, que respondia no mesmo dia — e eu não aproveitei esse acesso porque estava ocupado com o backend. Olhando do sexto semestre, essa é a troca que mais me incomoda neste projeto.

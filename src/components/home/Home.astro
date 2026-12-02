@@ -1,9 +1,10 @@
 ---
 import { getImage } from 'astro:assets';
-import { Hero } from '../../design-system/components/Hero';
+import { FestiveHero } from './FestiveHero';
 import { Contacts } from '../../design-system/components/Contacts';
 import { About } from './About';
 import { Projects } from './Projects';
+import ApisTeaser from '../apis/ApisTeaser.astro';
 import { LOCALES, type Locale } from '../../i18n/locales';
 import { projectHref } from '../../i18n/routes';
 import { CONTACTS, PROJECTS } from '../../data/home';
@@ -37,7 +38,8 @@ const cards = await Promise.all(
 );
 ---
 
-<Hero client:load lang={lang} />
+<FestiveHero client:load lang={lang} />
 <About lang={lang} photoSrc={photoSrc} />
 <Projects lang={lang} cards={cards} />
+{locale === 'pt-br' && <ApisTeaser />}
 <Contacts lang={lang} resumeHref={CONTACTS.resume[lang]} socials={[...CONTACTS.socials]} email={CONTACTS.email} />

@@ -1,0 +1,49 @@
+---
+import { inline } from './inline';
+import { EVIDENCE_NOTE, SKILL_LEVELS } from '../../data/apis';
+import '../../styles/apis.css';
+
+interface Props {
+  skills: { skill: string; level: keyof typeof SKILL_LEVELS; evidence: string }[];
+}
+
+const { skills } = Astro.props;
+---
+
+<div class="api-skills">
+  <dl class="api-legend">
+    {
+      Object.entries(SKILL_LEVELS).map(([key, level]) => (
+        <div>
+          <dt>
+            <span class={`api-level api-level--${key}`}>{level.label}</span>
+          </dt>
+          <dd>{level.description}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="api-note">{EVIDENCE_NOTE}</p>
+  <table class="api-table api-table--skills">
+    <thead>
+      <tr>
+        <th scope="col">Habilidade</th>
+        <th scope="col">Nível alcançado</th>
+        <th scope="col">Evidência</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        skills.map((s) => (
+          <tr>
+            <th scope="row">{s.skill}</th>
+            <td data-label="Nível">
+              <span class={`api-level api-level--${s.level}`}>{SKILL_LEVELS[s.level].label}</span>
+            </td>
+            <td data-label="Evidência" set:html={inline(s.evidence)} />
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
