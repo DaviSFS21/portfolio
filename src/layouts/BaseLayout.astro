@@ -29,6 +29,13 @@ const hrefs = {
   pt: getRelativeLocaleUrl('pt-br', pagePath),
   ...languageHrefs,
 };
+
+// SEO: one canonical URL per page, and the same title, text and image when the link is shared.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title ?? t.title;
+const pageDescription = description ?? t.description;
+const ogImage = new URL('/og.png', Astro.site);
+const isHome = pagePath === '/';
 ---
 
 <!doctype html>
@@ -36,8 +43,25 @@ const hrefs = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ?? t.title}</title>
-    <meta name="description" content={description ?? t.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content="Davi Soares" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={isHome ? 'profile' : 'website'} />
+    <meta property="og:site_name" content="Davi Soares" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Davi Soares, software engineer" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
     {
       !languageHrefs && (
         <>

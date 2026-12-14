@@ -5,7 +5,7 @@ export const UI = {
   en: {
     title: 'Davi Soares | Software Engineer — Java, Spring Boot & React',
     description:
-      'Davi Soares is a software engineer based in the state of São Paulo, Brazil, building full-stack systems with Java, Spring Boot, React and TypeScript — and brand identities with a standard. No slop.',
+      'Software engineer in São Paulo, Brazil, building full-stack systems with Java, Spring Boot, React and TypeScript — and brand identities with a standard. No slop.',
   },
   pt: {
     title: 'Davi Soares | Software Engineer — São Paulo, Brasil',
