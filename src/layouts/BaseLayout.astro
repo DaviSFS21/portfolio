@@ -6,6 +6,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Header } from '../design-system/components/Header';
 import { Footer } from '../design-system/components/Footer';
 import { BackToTop } from '../design-system/components/BackToTop';
+import LanguageSuggestion from '../components/LanguageSuggestion.astro';
 import { LOCALES, type Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
 
@@ -89,6 +90,7 @@ const isHome = pagePath === '/';
     </main>
     <Footer lang={lang} origin />
     <BackToTop client:idle lang={lang} />
+    <LanguageSuggestion href={lang === 'en' ? hrefs.pt : undefined} />
     <script>
       import { initReveal } from '../design-system/components/reveal';
       initReveal();
