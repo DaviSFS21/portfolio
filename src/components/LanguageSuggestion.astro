@@ -1,0 +1,81 @@
+---
+// Suggests the Portuguese version to visitors whose browser prefers Portuguese. Never redirects:
+// search engines (whose browsers ask for English) keep indexing both versions as they are.
+// Hidden by default; a small script shows it, so without JavaScript nothing appears.
+// It stays away once the visitor dismisses it or picks a language in the LanguageSwitch.
+import { Highlight } from '../design-system/components/Highlight';
+
+interface Props {
+  /** The same page in Portuguese. Without it (pages already in Portuguese) only the switch choice is remembered. */
+  href?: string;
+}
+const { href } = Astro.props;
+---
+
+{
+  href && (
+    <aside class="lang-suggestion" lang="pt-BR" aria-label="Sugestão de idioma" hidden>
+      <p class="lang-suggestion-text">
+        Este site também está em português. <Highlight href={href}>Ver em português</Highlight>
+      </p>
+      <button type="button" class="lang-suggestion-close">Agora não</button>
+    </aside>
+  )
+}
+
+<script>
+  const KEY = 'ds-lang-choice'; // 'pt' | 'en' once the visitor chose, 'dismissed' once they closed the suggestion
+  const read = () => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+  const save = (value: string) => {
+    try { localStorage.setItem(KEY, value); } catch { /* private mode: the suggestion may show again, harmless */ }
+  };
+
+  // Remember a manual choice made in the header's language switch.
+  document.querySelectorAll<HTMLAnchorElement>('.ds-lang-option[hreflang]').forEach(link => {
+    link.addEventListener('click', () => save(link.hreflang.toLowerCase().startsWith('pt') ? 'pt' : 'en'));
+  });
+
+  // Which of the two languages does the browser put first?
+  const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])
+    .map(l => (l || '').toLowerCase())
+    .find(l => l.startsWith('pt') || l.startsWith('en'));
+
+  const box = document.querySelector<HTMLElement>('.lang-suggestion');
+  if (box && !read() && preferred && preferred.startsWith('pt')) {
+    box.hidden = false;
+    box.querySelector('.ds-highlight')?.addEventListener('click', () => save('pt'));
+    box.querySelector('.lang-suggestion-close')?.addEventListener('click', () => {
+      save('dismissed');
+      box.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  /* Fixed at the bottom-left, over the page (no layout shift), clear of the BackToTop button at the bottom-right. */
+  .lang-suggestion {
+    position: fixed; left: 30px; bottom: 30px; z-index: 1000;
+    box-sizing: border-box; max-width: min(600px, calc(100% - 140px));
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px var(--space-20);
+    padding: 14px var(--space-20); border-radius: var(--radius-highlight);
+    background: var(--button); color: var(--on-button); box-shadow: var(--shadow-card);
+    font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.5;
+    animation: lang-suggestion-in var(--duration-card-hover) var(--ease-hover) both;
+  }
+  .lang-suggestion[hidden] { display: none; }
+  .lang-suggestion-text { margin: 0; }
+  .lang-suggestion-close {
+    padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .lang-suggestion-close:focus-visible { outline: 2px solid var(--color-white); outline-offset: 2px; }
+  @keyframes lang-suggestion-in { from { opacity: 0; transform: translateY(20px); } }
+  @media (max-width: 720px) {
+    .lang-suggestion { left: 16px; bottom: 16px; max-width: calc(100% - 16px - 96px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lang-suggestion { animation: none; }
+  }
+</style>
