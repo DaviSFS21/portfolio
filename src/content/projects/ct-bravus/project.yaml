@@ -1,6 +1,6 @@
 # CT Bravus: quick project. Text in both languages side by side, images shared.
 title: CT Bravus
-order: 1
+order: 3
 template: quick
 summary:
   pt: Projeto freelance. Uma landing page desenvolvida para promover uma academia local, com React.

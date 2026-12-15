@@ -3,8 +3,8 @@ import type { ImageMetadata } from 'astro';
 import type { Lang } from '../design-system/components/i18n';
 import type { TechName } from '../design-system/components/techPaths';
 import daviSoares from '../assets/projects/davi-soares.svg';
-import ctBravus from '../assets/projects/ct-bravus.png';
-import sqlutions from '../assets/projects/sqlutions.png';
+import saborDoReino from '../assets/projects/sabor-do-reino.png';
+import ctBravus from '../assets/projects/ct-bravus.svg';
 
 type Localized<T> = Record<Lang, T>;
 
@@ -49,21 +49,19 @@ export interface HomeProject {
 
 export const PROJECTS: HomeProject[] = [
   {
-    slug: 'ct-bravus',
-    title: 'CT Bravus',
+    slug: 'sabor-do-reino',
+    title: 'Sabor do Reino - Branding',
     variant: 'wide',
-    image: ctBravus,
-    alt: { pt: 'Página inicial do site da CT Bravus', en: 'Home page of the CT Bravus website' },
+    image: saborDoReino,
+    alt: { pt: 'Primeira tela do site da Sabor do Reino', en: 'First screen of the Sabor do Reino website' },
     description: {
       pt: [
-        'Projeto freelance. Uma landing page desenvolvida para promover uma academia local.',
-        '"CT Bravus" é uma academia focada em crosstraining que visa promover uma experiência de treino acessível e eficiente.',
-        'Desenvolvido com React.',
+        'Projeto freelance. Modernização da marca de marmitas saudáveis e artesanais do chef Caio Lavigner.',
+        'A coroa ficou, a letra ganhou uma serifa com voz de cardápio. Da marca saíram a landing page, posts, vídeos e um panfleto.',
       ],
       en: [
-        'Freelance project. A landing page to promote a local gym.',
-        '"CT Bravus" is a recent crosstraining gym that aims to provide an accessible but efficient training experience.',
-        'Developed with React.',
+        "Freelance project. A refresh of chef Caio Lavigner's brand of healthy, handmade meal kits.",
+        'The crown stayed, the lettering got a serif with a menu voice. The brand led to a landing page, posts, videos and a flyer.',
       ],
     },
   },
@@ -79,14 +77,15 @@ export const PROJECTS: HomeProject[] = [
     },
   },
   {
-    slug: 'sqlutions',
-    title: 'sqlutions - Branding',
+    slug: 'ct-bravus',
+    title: 'CT Bravus',
     variant: 'half',
-    image: sqlutions,
-    alt: { pt: 'Logo sqlutions', en: 'sqlutions logo' },
+    image: ctBravus,
+    imageWidth: '80%',
+    alt: { pt: 'Assinatura CT Bravus', en: 'CT Bravus wordmark' },
     description: {
-      pt: ['Essa marca foi criada para ser a cara dos projetos desenvolvidos pelo grupo "sqlutions" durante a Graduação em Tecnólogo de Banco de Dados na FATEC. Foi feita pensando em usufruir do trocadilho no nome do grupo.'],
-      en: ['This brand was created to be the identity of the projects developed by the "sqlutions" group during the Database Technologist Graduation at FATEC. It was made aiming to take advantage of the pun made with the group\'s name.'],
+      pt: ['Projeto freelance. Uma landing page desenvolvida com React para promover a CT Bravus, academia local focada em crosstraining.'],
+      en: ['Freelance project. A landing page built with React to promote CT Bravus, a local crosstraining gym.'],
     },
   },
 ];

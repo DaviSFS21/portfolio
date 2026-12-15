@@ -13,7 +13,7 @@ interface CaseHeroProps {
   background?: string;
   /** The project's own typeface for the subtitle (its @font-face lives in global.css). */
   subtitleFont?: string;
-  /** Size factor for that typeface (Beetle runs small). */
+  /** Size factor for that typeface (some run small). */
   subtitleScale?: number;
 }
 

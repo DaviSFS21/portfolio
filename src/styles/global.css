@@ -14,5 +14,5 @@ html { color-scheme: dark; scroll-behavior: smooth; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
-/* Beetle, the sqlutions title font, for the subtitle of its project page. Declared here, but the browser only downloads it on a page that uses it. */
-@font-face { font-family: 'Beetle'; src: url('/fonts/projects/Beetle-Regular.ttf') format('truetype'); font-display: swap; }
+/* Fraunces, the Sabor do Reino title font, for the subtitle of its project page. Declared here, but the browser only downloads it on a page that uses it. */
+@font-face { font-family: 'Fraunces'; src: url('/fonts/projects/Fraunces.woff2') format('woff2'); font-display: swap; }

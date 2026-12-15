@@ -12,7 +12,7 @@ export interface ProjectCardImage {
 export interface ProjectCardProps {
   /** 'wide': image left, text right, full row. 'half': logo on top, text centered, half a row. Default: 'half'. */
   variant?: 'wide' | 'half';
-  /** Project name in the "Name - Type" format, e.g. "sqlutions - Branding". */
+  /** Project name in the "Name - Type" format, e.g. "Sabor do Reino - Branding". */
   title: string;
   /** One or two sentences: what was done, for whom, with what. An array renders one paragraph per item. */
   description?: string | string[];

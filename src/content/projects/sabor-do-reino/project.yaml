@@ -1,0 +1,131 @@
+# Sabor do Reino - Branding: case study. Text in both languages side by side, images shared.
+# Source: marcas repo, marca-sabor-do-reino (briefing, decisoes.md, logo/, landing/, social/, pecas/).
+title: Sabor do Reino - Branding
+order: 1
+template: case-study
+summary:
+  pt: Modernização da marca de marmitas saudáveis e artesanais do chef Caio Lavigner, com identidade visual, landing page, posts, vídeos e panfleto.
+  en: A refresh of chef Caio Lavigner's brand of healthy, handmade meal kits, with visual identity, landing page, posts, videos and a flyer.
+hero:
+  image: ./logo-negativa.svg
+  # The brand's mandatory green #0a3323, deepened toward the edge.
+  background: 'linear-gradient(225deg, #0f3d2b -20%, #0a3323 50%, #06241a 120%)'
+  subtitleFont: "'Fraunces', var(--font-body)"
+  subtitle:
+    pt: brand guideline
+    en: brand guideline
+facts:
+  - label: { pt: "Papel", en: "Role" }
+    value: { pt: "Identidade visual, landing page e peças para redes", en: "Brand identity, landing page and social media pieces" }
+  - label: { pt: "Cliente", en: "Client" }
+    value: { pt: "Caio Lavigner, chef e fundador da Sabor do Reino", en: "Caio Lavigner, chef and founder of Sabor do Reino" }
+  - label: { pt: "Ano", en: "Year" }
+    value: { pt: "2026", en: "2026" }
+  - label: { pt: "Entregas", en: "Deliverables" }
+    value: { pt: "Logo em 5 lockups e 5 versões de cor, paleta, tipografia, textura, logo animada, landing page, 26 posts, 7 vídeos e panfleto", en: "Logo in 5 lockups and 5 color versions, palette, typography, texture, animated logo, landing page, 26 posts, 7 videos and a flyer" }
+chapters:
+  - title: { pt: "Conceito", en: "Concept" }
+    blocks:
+      - type: prose
+        text:
+          pt:
+            - A Sabor do Reino entrega refeições saudáveis e artesanais, em kits de um cardápio da casa ou em dietas sob medida. A marca já existia, com a coroa, o verde e o dourado. O trabalho foi modernizá-la sem perder o que o cliente já reconhecia.
+            - "A direção escolhida foi a mesa verde com assinatura dourada: premium como um prato de restaurante consolidado, não como artigo de luxo. Artesanal como feito sob medida, não como rústico. Saudável por ser comida bem preparada, e não por ser chata."
+          en:
+            - Sabor do Reino delivers healthy, handmade meals, as kits from the house menu or as tailor-made diets. The brand already existed, with the crown, the green and the gold. The job was to refresh it without losing what the client already recognized.
+            - "The chosen direction was a green table with a golden signature: premium like a dish from an established restaurant, not like a luxury item. Handmade as in made to measure, not rustic. Healthy because the food is well made, not because it is dull."
+      - type: quote
+        text:
+          pt: Uma década de experiência transformando sabor em cuidado.
+          en: A decade of experience turning flavor into care.
+        cite: Promessa da marca
+      - type: stats
+        items:
+          - { value: "2", label: { pt: "cores obrigatórias, mantidas", en: "mandatory colors, kept" } }
+          - { value: "2", label: { pt: "fontes", en: "typefaces" } }
+          - { value: "5", label: { pt: "lockups da logo", en: "logo lockups" } }
+          - { value: "36", label: { pt: "arquivos de logo, a mesma coroa", en: "logo files, the same crown" } }
+  - title: { pt: "Logotipos", en: "Logos" }
+    blocks:
+      - type: prose
+        text:
+          pt:
+            - "A coroa era intocável: foi só passada para vetor a partir da imagem, com o mesmo traço fino dourado. O que estava em aberto era a letra. A Quicksand é limpa, mas não tem voz de cardápio, e o pedido era uma versão serifada, com cara mais premium."
+            - A Fraunces entrou no lugar, com o terminal macio que conversa com a Quicksand. A disposição é a que o cliente já usava, com a coroa fechando o "Sabor".
+          en:
+            - "The crown was untouchable: it was only traced to vector from the image, with the same thin golden stroke. What was open was the lettering. Quicksand is clean but has no menu voice, and the brief asked for a serif version that felt more premium."
+            - Fraunces took its place, with soft terminals that echo Quicksand. The layout is the one the client already used, with the crown closing "Sabor".
+      - type: gallery
+        items:
+          - src: ./logo-antiga.webp
+            alt: { pt: "Logo antiga: Sabor do Reino em Quicksand branca com a coroa dourada, sobre verde", en: "Old logo: Sabor do Reino in white Quicksand with the golden crown, on green" }
+            caption: { pt: "Antes: a logo em Quicksand.", en: "Before: the logo in Quicksand." }
+          - src: ./logo-negativa.svg
+            alt: { pt: "Logo nova: Sabor do Reino em Fraunces com a mesma coroa dourada", en: "New logo: Sabor do Reino in Fraunces with the same golden crown" }
+            caption: { pt: "Depois: a mesma coroa, com a Fraunces.", en: "After: the same crown, with Fraunces." }
+        frame: dark
+      - type: gallery
+        columns: 3
+        frame: dark
+        items:
+          - src: ./lockup-horizontal.svg
+            alt: { pt: "Lockup horizontal", en: "Horizontal lockup" }
+            caption: { pt: "Horizontal.", en: "Horizontal." }
+          - src: ./lockup-empilhado.svg
+            alt: { pt: "Lockup empilhado", en: "Stacked lockup" }
+            caption: { pt: "Empilhado.", en: "Stacked." }
+          - src: ./simbolo.svg
+            alt: { pt: "A coroa sozinha", en: "The crown alone" }
+            caption: { pt: "Símbolo: a coroa sozinha, a partir de 24 px.", en: "Symbol: the crown alone, from 24 px." }
+  - title: { pt: "Cores, letra e textura", en: "Colors, type and texture" }
+    blocks:
+      - type: prose
+        text:
+          pt:
+            - "A paleta adere à que já existia: o verde #0a3323 e o dourado #c39337 são obrigatórios. O resto são neutros quentes da família do dourado, o papel #f8f4ea e a manteiga #f0d9a0, com contraste AA nos temas claro e escuro."
+            - A Fraunces fica nos títulos e na logo, e a Quicksand, que já era da marca, no texto e nos botões. A textura é uma treliça, como massa de torta, e entra nas laterais e em faixas, nunca atrás de texto, de foto ou da coroa.
+          en:
+            - "The palette sticks to the one that already existed: the green #0a3323 and the gold #c39337 are mandatory. The rest are warm neutrals from the gold's family, paper #f8f4ea and butter #f0d9a0, with AA contrast in the light and dark themes."
+            - Fraunces is used for titles and the logo, and Quicksand, already part of the brand, for body text and buttons. The texture is a lattice, like a pie crust, used on the sides and in bands, never behind text, photos or the crown.
+  - title: { pt: "Site", en: "Website" }
+    blocks:
+      - type: prose
+        text:
+          pt:
+            - Uma landing page em português e inglês, com um pedido só, Confira nosso cardápio! O site alterna o verde e o off-white entre as seções, e a primeira tela cabe inteira no celular, com a logo, a promessa e o botão.
+            - Depois vêm as marmitas, o chef e onde estamos. A coroa se desenha traço a traço no carregamento e reage ao passar o mouse.
+          en:
+            - A landing page in Portuguese and English, with a single call to action, Check out our menu! The site alternates green and off-white between sections, and the first screen fits entirely on a phone, with the logo, the promise and the button.
+            - Then come the meal kits, the chef and where to find us. The crown draws itself stroke by stroke while loading and reacts on hover.
+      - type: figure
+        src: ./site-desktop.png
+        size: wide
+        alt: { pt: "Primeira tela do site no computador: logo, promessa, botão e a foto da coxinha", en: "The website's first screen on desktop: logo, promise, button and the coxinha photo" }
+        caption: { pt: "Primeira tela, no computador.", en: "First screen, on desktop." }
+      - type: figure
+        src: ./site-mobile.png
+        size: text
+        alt: { pt: "Primeira tela do site no celular", en: "The website's first screen on a phone" }
+        caption: { pt: "A mesma tela no celular: tudo cabe antes da rolagem.", en: "The same screen on a phone: everything fits above the fold." }
+  - title: { pt: "Redes e impressos", en: "Social media and print" }
+    blocks:
+      - type: prose
+        text:
+          pt:
+            - Cada produto ganhou feed, stories, quadrado e carrossel, 26 peças no primeiro lote, além de sete vídeos com a coroa em movimento. A foto entra inteira, sem filtro, e a treliça fica de moldura.
+            - O panfleto A6 acompanha os kits de ceia, com o pedido pelo WhatsApp e um QR code.
+          en:
+            - Each product got feed, stories, square and carousel pieces, 26 in the first batch, plus seven videos with the crown in motion. The photo goes in whole, unfiltered, and the lattice frames it.
+            - The A6 flyer goes with the holiday meal kits, with ordering by WhatsApp and a QR code.
+      - type: gallery
+        columns: 3
+        items:
+          - src: ./post-marmitas.png
+            alt: { pt: "Post de feed: Marmitas que a gente gostaria de comer", en: "Feed post: Meal kits we would love to eat" }
+            caption: { pt: "Post de feed, marmitas.", en: "Feed post, meal kits." }
+          - src: ./post-suco.png
+            alt: { pt: "Post de feed: Suco detox Clorofila", en: "Feed post: Chlorophyll detox juice" }
+            caption: { pt: "Post de feed, suco detox.", en: "Feed post, detox juice." }
+          - src: ./panfleto.png
+            alt: { pt: "Panfleto A6 da Sabor do Reino", en: "Sabor do Reino A6 flyer" }
+            caption: { pt: "Panfleto A6.", en: "A6 flyer." }
