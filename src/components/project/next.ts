@@ -19,6 +19,13 @@ export async function nextProjectCard(slug: string, locale: Locale) {
     description: next.description[lang],
     href: projectHref(locale, next.slug),
     // Half-card projects show a brand mark, not a screenshot: the wide card keeps it at the Home's logo size.
-    image: { src: await src(next.image, 1040), alt: next.alt[lang], width: next.imageWidth, logo: next.variant === 'half' },
+    background: next.background,
+    image: {
+      src: next.image ? await src(next.image, 1040) : '',
+      alt: next.alt[lang],
+      width: next.imageWidth,
+      markup: next.markup,
+      logo: next.variant === 'half' && !next.shot,
+    },
   };
 }

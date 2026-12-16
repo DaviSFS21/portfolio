@@ -16,3 +16,22 @@ main { flex: 1; }
 
 /* Fraunces, the Sabor do Reino title font, for the subtitle of its project page. Declared here, but the browser only downloads it on a page that uses it. */
 @font-face { font-family: 'Fraunces'; src: url('/fonts/projects/Fraunces.woff2') format('woff2'); font-display: swap; }
+
+/* Sabor do Reino mark on its Home card (src/data/saborLogo.ts), with the brand's own motion tokens:
+   once the card is revealed the name rises in and the crown draws itself, base, body and bow, like the brand's loading.
+   On hover the crown lifts 18 units, the brand's micro-interaction. The hidden start state only applies while the
+   reveal script is running, so without JavaScript or with reduced motion the mark is simply there. */
+.sdr-logo { overflow: visible; }
+.sdr-texto { fill: #ffffff; }
+.sdr-traco { fill: none; stroke: #c39337; stroke-linejoin: miter; stroke-miterlimit: 20; stroke-linecap: butt; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.sdr-nome { transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 350ms, transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 350ms; }
+#sdr-base { transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1) 700ms; }
+#sdr-corpo { transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1) 1120ms; }
+#sdr-laco { transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1) 1540ms; }
+.sdr-coroa { transition: transform 200ms cubic-bezier(0.33, 0, 0.2, 1); }
+.ds-reveal-on [data-reveal]:not(.is-revealed) .sdr-nome { opacity: 0; transform: translateY(24px); }
+.ds-reveal-on [data-reveal]:not(.is-revealed) .sdr-traco { stroke-dashoffset: 1; }
+.ds-card:hover .sdr-coroa, .ds-card:focus-visible .sdr-coroa { transform: translateY(-18px); transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .sdr-nome, .sdr-traco, .sdr-coroa, .ds-card:hover .sdr-coroa { transition: none; transform: none; }
+}

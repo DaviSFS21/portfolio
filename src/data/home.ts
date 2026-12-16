@@ -3,8 +3,8 @@ import type { ImageMetadata } from 'astro';
 import type { Lang } from '../design-system/components/i18n';
 import type { TechName } from '../design-system/components/techPaths';
 import daviSoares from '../assets/projects/davi-soares.svg';
-import saborDoReino from '../assets/projects/sabor-do-reino.png';
-import ctBravus from '../assets/projects/ct-bravus.svg';
+import ctBravus from '../assets/projects/ct-bravus.png';
+import { SABOR_GREEN, SABOR_LOGO } from './saborLogo';
 
 type Localized<T> = Record<Lang, T>;
 
@@ -38,7 +38,14 @@ export interface HomeProject {
   slug: string;
   title: string;
   variant: 'wide' | 'half';
-  image: ImageMetadata;
+  /** Screenshot or logo file. Not needed when markup is given. */
+  image?: ImageMetadata;
+  /** Inline SVG mark, animated with CSS, in place of the image. */
+  markup?: string;
+  /** Card background in the project's own color. */
+  background?: string;
+  /** The image is a screenshot: in a half card it fills the width instead of being sized like a logo. */
+  shot?: boolean;
   /** Image width inside the card. Default: 80%. */
   imageWidth?: string;
   alt: Localized<string>;
@@ -52,8 +59,9 @@ export const PROJECTS: HomeProject[] = [
     slug: 'sabor-do-reino',
     title: 'Sabor do Reino - Branding',
     variant: 'wide',
-    image: saborDoReino,
-    alt: { pt: 'Primeira tela do site da Sabor do Reino', en: 'First screen of the Sabor do Reino website' },
+    markup: SABOR_LOGO,
+    background: SABOR_GREEN,
+    alt: { pt: 'Logo Sabor do Reino', en: 'Sabor do Reino logo' },
     description: {
       pt: [
         'Projeto freelance. Modernização da marca de marmitas saudáveis e artesanais do chef Caio Lavigner.',
@@ -81,8 +89,8 @@ export const PROJECTS: HomeProject[] = [
     title: 'CT Bravus',
     variant: 'half',
     image: ctBravus,
-    imageWidth: '80%',
-    alt: { pt: 'Assinatura CT Bravus', en: 'CT Bravus wordmark' },
+    shot: true,
+    alt: { pt: 'Página inicial do site da CT Bravus', en: 'Home page of the CT Bravus website' },
     description: {
       pt: ['Projeto freelance. Uma landing page desenvolvida com React para promover a CT Bravus, academia local focada em crosstraining.'],
       en: ['Freelance project. A landing page built with React to promote CT Bravus, a local crosstraining gym.'],

@@ -92,6 +92,15 @@ a.ds-highlight:focus-visible { outline: 2px solid var(--focus); outline-offset: 
    A wide card showing a logo (image.logo) uses the same box, so the mark keeps its size in the "next project" banner. */
 .ds-card--half .ds-card-media, .ds-card-media--logo { width: 100%; height: clamp(96px, 11vw, 140px); display: flex; justify-content: center; align-items: center; }
 .ds-card--half .ds-card-media img, .ds-card .ds-card-media.ds-card-media--logo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; margin: 0; }
+/* A screenshot in a half card keeps its own height and fills the card's width. */
+.ds-card--half .ds-card-media--shot { height: auto; }
+.ds-card--half .ds-card-media--shot img { width: 100%; height: auto; }
+/* Inline SVG mark (image.markup), sized by width. */
+.ds-card-media--markup { display: flex; justify-content: center; align-items: center; }
+.ds-card-markup { width: 70%; }
+.ds-card-markup svg { display: block; width: 100%; height: auto; }
+/* Brand-colored card: the project's own background, kept on hover; lift and shadow as usual. */
+.ds-card--brand, .ds-card--brand:hover { background: var(--card-bg); color: var(--color-white); }
 /* In the wide card the mark gets more air: a bit smaller than in the half card, with room above and below. */
 .ds-card--wide .ds-card-media--logo { height: clamp(72px, 7vw, 100px); padding: var(--space-50) 0; }
 
@@ -183,6 +192,7 @@ a.ds-highlight:focus-visible { outline: 2px solid var(--focus); outline-offset: 
   .ds-projects-grid, .ds-contacts-grid { grid-template-columns: 1fr; }
   .ds-card--wide { grid-template-columns: 1fr; text-align: center; }
   .ds-card--wide .ds-card-media img { margin: 0 auto 20px; }
+  .ds-card--wide .ds-card-markup { margin: 0 auto 20px; }
   .ds-card--wide .ds-card-media--logo { padding: var(--space-20) 0; margin-bottom: 20px; }
 }
 

@@ -28,11 +28,14 @@ const cards = await Promise.all(
     description: p.description[lang],
     href: p.external ?? projectHref(locale, p.slug),
     newTab: Boolean(p.external),
+    background: p.background,
     image: {
       // SVGs are already small and sharp at any size; bitmaps get resized.
-      src: p.image.format === 'svg' ? p.image.src : (await getImage({ src: p.image, width: p.variant === 'wide' ? 1040 : 720, format: 'webp' })).src,
+      src: !p.image ? '' : p.image.format === 'svg' ? p.image.src : (await getImage({ src: p.image, width: p.variant === 'wide' ? 1040 : 720, format: 'webp' })).src,
       alt: p.alt[lang],
       width: p.imageWidth,
+      markup: p.markup,
+      shot: p.shot,
     },
   })),
 );
